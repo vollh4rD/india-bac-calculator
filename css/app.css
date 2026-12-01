@@ -60,7 +60,7 @@
 .formula { --p-h: 120px; display: grid; place-items: center; }
 .formula code { font: 14px var(--font-mono); color: var(--ink); }
 
-.dbtable { max-height: 560px; overflow: hidden; }
+.dbtable { max-height: 480px; overflow: auto; }
 .dbtable__rows { list-style: none; margin: 0; padding: 0 var(--s-5); }
 .dbtable__rows li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s-4); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: var(--t-small); }
 .dbtable__rows .abv { font-family: var(--font-mono); }
