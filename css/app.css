@@ -7,7 +7,7 @@
   .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
 }
 
-.calc { height: calc(200svh - var(--padt) - var(--padb) - 160px); max-height: 1100px; }
+.calc { min-height: 640px; }
 .calc label { display: block; font-size: var(--t-small); color: var(--muted); margin: var(--s-3) 0 var(--s-1); }
 .calc input:not([type=checkbox]), .calc select { width: 100%; height: 48px; padding: 0 var(--s-3); font: 400 16px/1 var(--font-text); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); }
 .calc__h { font: 500 var(--t-lead)/1.3 var(--font-text); margin: 0 0 var(--s-2); }
@@ -64,3 +64,20 @@
 .dbtable__rows { list-style: none; margin: 0; padding: 0 var(--s-5); }
 .dbtable__rows li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s-4); align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); font-size: var(--t-small); }
 .dbtable__rows .abv { font-family: var(--font-mono); }
+
+/* Compact layout: this is a tool, not a marketing page. Sections take their content's height
+   instead of the kit's one-or-two-full-screens rule. */
+html main > :is(section, .section), html footer.closing { height: auto; min-height: 0; padding: 72px 0; }
+html main > :is(section, .section) > .wrap, html footer.closing > .wrap { height: auto; }
+html main > .hero { height: auto; min-height: 0; padding: calc(var(--nav) + 48px) 0 48px; }
+html .hero > .wrap { height: auto; }
+html .hero-app { min-height: 480px; }
+html #model, html #faq { padding-top: 24px; }
+html .statement .mo-wh__text { margin: 0; }
+html footer.closing .closing__cta { margin-bottom: 64px; }
+@media (max-width: 639px) {
+  html main > :is(section, .section), html footer.closing { padding: 48px 0 calc(48px + var(--bar, 0px)); }
+  html main > .hero { padding: calc(var(--nav) + 24px) 0 32px; }
+  html .hero-app { min-height: 0; padding: var(--s-5); }
+  .calc { min-height: 0; }
+}
