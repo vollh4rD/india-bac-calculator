@@ -1,0 +1,1 @@
+{ "name": "india-bac-calculator", "private": true, "type": "module", "scripts": { "test": "node js/bac.test.mjs" } }

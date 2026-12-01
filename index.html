@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-IN" data-type="software" data-radius="round" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peg Count: a blood alcohol estimate for drinkers in India</title>
+<meta name="description" content="Log each drink by brand and pour size; see an estimated blood alcohol range against India's 30 mg per 100 ml driving limit.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Peg Count: a blood alcohol estimate for drinkers in India">
+<meta property="og:description" content="Log drinks by brand, see your estimate against the 30 mg per 100 ml limit.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f9f8">
+<!-- <link rel="canonical" href="https://[domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #2f737d;
+  --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons arrow, mark dots, grounds none
+     palette teal-on-paper: a calm clinical teal on off-white reads as a measuring tool, not a party app
+     moments: word-highlight in #limit -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Peg Count</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#calculator">Calculator</a></div>
+      <div class="nav__item"><a class="nav__link" href="#model">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="#drinks">Drinks</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#calculator">Log a drink</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Limit in India: 30 mg per 100 ml of blood</p>
+        <h1 id="hero-h">Blood alcohol estimates for drinkers in India</h1>
+        <p class="hero__lead">Log each peg, pint or glass by brand. Peg Count reads the ABV printed on the label and shows a range for your body, plus the hour you should fall under the driving limit.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#calculator">Log a drink<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#model">Read the method</a></div>
+      </div>
+      <div class="hero__media span-6 start-7 hero-app">
+        <div class="ui ui-panel readout" role="img" aria-label="A sample estimate: two large pegs of whisky over an hour, 0.041 to 0.052 percent now, under the limit by 23:40">
+          <div class="ui-head"><div class="ui-title">Tonight</div><span class="ui-spacer"></span><span class="chip">Sample</span></div>
+          <div class="readout__body">
+            <p class="t-label muted">Estimated now</p>
+            <p class="readout__big">0.041–0.052<span>%</span></p>
+            <svg class="readout__chart" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" x2="400" y1="84" y2="84" class="lim"/>
+              <path d="M0 140 C40 140 60 40 120 30 C170 24 200 60 260 96 C300 120 340 134 400 138" class="hi"/>
+              <path d="M0 140 C40 140 60 54 120 46 C170 44 200 88 250 120 C290 136 330 140 400 140" class="lo"/>
+            </svg>
+            <ul class="readout__rows">
+              <li><span>Royal Stag, large peg</span><span>20:10</span></li>
+              <li><span>Royal Stag, large peg</span><span>21:05</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Under 0.03%</span><span>23:40</span></div>
+          <div class="ly-float__title">Cautious estimate, slow elimination</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="calculator" style="--h: 2; --hm: 3" aria-labelledby="calc-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="calc-h" class="span-5">Your night, drink by drink</h2>
+        <p class="span-6 start-7 muted">Saved in this browser only. Nothing leaves your device apart from loading the drinks list from the <a class="link" href="https://india-abv-db.vercel.app">India ABV DB</a>.</p>
+      </div>
+      <div class="ui app calc" data-app>
+        <div class="app__pane app__pane--list">
+          <form class="calc__form" data-add>
+            <h3 class="calc__h">Add a drink</h3>
+            <label for="drink">Drink</label>
+            <input id="drink" list="drink-list" autocomplete="off" placeholder="Kingfisher Strong, Old Monk…" required>
+            <datalist id="drink-list"></datalist>
+            <p class="field__note" data-drink-note></p>
+            <div class="calc__row">
+              <div><label for="serve">Pour</label>
+                <select id="serve">
+                  <option value="30">Small peg, 30 ml</option>
+                  <option value="60" selected>Large peg, 60 ml</option>
+                  <option value="330">Can or bottle, 330 ml</option>
+                  <option value="500">Pint or can, 500 ml</option>
+                  <option value="650">Large bottle, 650 ml</option>
+                  <option value="150">Glass of wine, 150 ml</option>
+                  <option value="275">Breezer, 275 ml</option>
+                  <option value="custom">Other amount</option>
+                </select></div>
+              <div><label for="ml">Millilitres</label><input id="ml" type="number" inputmode="decimal" min="1" max="3000" value="60"></div>
+            </div>
+            <div class="calc__row">
+              <div><label for="abv">ABV %</label><input id="abv" type="number" inputmode="decimal" step="0.1" min="0.5" max="80" required></div>
+              <div><label for="when">Started at</label><input id="when" type="time" required></div>
+            </div>
+            <button class="btn btn--primary" type="submit">Log a drink</button>
+          </form>
+          <h3 class="calc__h">Logged tonight</h3>
+          <ul class="calc__log" data-log><li class="muted">Nothing logged yet.</li></ul>
+          <button class="link calc__clear" type="button" data-clear>Clear the night</button>
+        </div>
+        <div class="app__pane app__pane--open">
+          <form class="calc__profile" data-profile>
+            <div><label for="sex">Body</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+            <div><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="18" max="100" value="30"></div>
+            <div><label for="height">Height, cm</label><input id="height" type="number" inputmode="numeric" min="120" max="230" value="170"></div>
+            <div><label for="weight">Weight, kg</label><input id="weight" type="number" inputmode="numeric" min="35" max="250" value="70"></div>
+            <div class="calc__fed"><input id="fed" type="checkbox"><label for="fed">Ate a meal</label></div>
+          </form>
+          <div class="calc__result" aria-live="polite" data-result>
+            <div><p class="t-label muted">Estimated now</p><p class="calc__big" data-now>0.000%</p></div>
+            <div><p class="t-label muted">Under 30 mg/100 ml</p><p class="calc__mid" data-under>–</p></div>
+            <div><p class="t-label muted">Back to zero</p><p class="calc__mid" data-zero>–</p></div>
+          </div>
+          <svg class="calc__chart" data-chart viewBox="0 0 640 220" role="img" aria-label="Estimated blood alcohol over the night"></svg>
+          <p class="calc__warn">An estimate from averages, not a breath test. Bodies, food and pour sizes differ. If you have been drinking, don't drive: take a cab or a sober friend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="model" aria-labelledby="model-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="model-h">The method. <span class="muted">Three published formulas, run every two minutes.</span></h2></div>
+      <div class="grid">
+        <article class="card card--open span-4">
+          <h3>Grams of alcohol</h3>
+          <p>Pour × ABV × 0.789. A large peg of 42.8% whisky holds 20 grams; a 650 ml bottle of strong beer up to 41.</p>
+          <div class="panel formula"><code>60 ml × 42.8% × 0.789 = 20.3 g</code></div>
+        </article>
+        <article class="card card--open span-4">
+          <h3>Body water</h3>
+          <p>The Watson formula estimates total body water from sex, age, height and weight. Alcohol spreads through that water.</p>
+          <div class="panel formula"><code>70 kg, 170 cm, 30 y → 41 litres</code></div>
+        </article>
+        <article class="card card--open span-4">
+          <h3>Absorption and clearance</h3>
+          <p>Each drink enters the blood over 30 to 90 minutes, slower after a meal. The liver clears 0.010 to 0.020% an hour.</p>
+          <div class="panel formula"><code>range = slow liver … fast liver</code></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement ground-inverse" id="limit" data-moment="word-highlight" aria-label="The limit">
+    <div class="wrap">
+      <p class="t-label">The limit</p>
+      <p class="mo-wh__text">India allows 30 mg of alcohol per 100 ml of blood, a third of the limit in the UK or US. For a 60 kg adult, one large peg of whisky can reach it, and <strong>the cautious end</strong> of the range is the number to plan by.</p>
+    </div>
+  </section>
+
+  <section class="section" id="drinks" aria-labelledby="drinks-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-4">
+          <h2 id="drinks-h">Strengths from the label</h2>
+          <p>Every pick comes from the India ABV DB, an open list of drinks sold in India with the ABV each bottle declares. Strong beers often say “below 8%”; Peg Count takes the upper figure.</p>
+          <p><a class="link" href="https://github.com/vollh4rD/india-abv-db">Add a missing brand on GitHub</a></p>
+        </div>
+        <div class="span-6 start-7 ui ui-panel dbtable" role="region" aria-label="Drinks in the database">
+          <div class="ui-head"><div class="ui-title">India ABV DB</div><span class="ui-spacer"></span><span class="chip" data-db-count>loading</span></div>
+          <ul class="dbtable__rows" data-db-rows></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="faq-h" class="span-5">Questions people ask</h2>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Can this tell me I am fine to drive?</h3><p>No. It gives an average-based range. Police use breath analysers, and your own result can sit above the range.</p></div>
+          <div class="faq__item"><h3>Why a range and not one number?</h3><p>Livers clear alcohol at different speeds. The higher figure assumes a slow liver; plan by that one.</p></div>
+          <div class="faq__item"><h3>My brand is missing.</h3><p>Type its name and the ABV from the label. To add it for everyone, open a pull request on the India ABV DB.</p></div>
+          <div class="faq__item"><h3>Where is my log stored?</h3><p>In this browser's local storage. Clear the night and it is gone.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Log tonight's first drink</h2>
+        <p>Free, no account, stored on your phone.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#calculator">Log a drink<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Peg Count</a>
+          <p class="footer__lede">A blood alcohol estimate for India, built on open label data.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Tool</h3><ul><li><a href="#calculator">Calculator</a></li><li><a href="#model">Method</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Data</h3><ul><li><a href="#drinks">Drinks</a></li><li><a href="https://india-abv-db.vercel.app">ABV DB</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#limit">The limit</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Peg Count. An estimate, not legal or medical advice.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
